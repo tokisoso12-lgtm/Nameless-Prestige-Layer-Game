@@ -697,6 +697,54 @@ class Game {
       this.upgrades.Quest_labor,
       new Big_Num(0.25, -1)
     );
+
+    this.upgrades.Quest_human = new Cost_Multiply_Upgrade(
+      this.rebirth,
+      new Big_Num(1, 1),
+      new Big_Num(1.5, 0),
+      this.upgrades.Quest_speed,
+      new Big_Num(0.25, -1)
+    );
+
+    this.upgrades.Quest_heavy = new Cost_Multiply_Upgrade(
+      this.ultra,
+      new Big_Num(1, 1),
+      new Big_Num(1.5, 0),
+      this.upgrades.Quest_human,
+      new Big_Num(0.25, -1)
+    );
+
+    this.upgrades.Quest_exam = new Cost_Multiply_Upgrade(
+      this.prestige,
+      new Big_Num(1, 1),
+      new Big_Num(1.5, 0),
+      this.upgrades.Quest_heavy,
+      new Big_Num(0.25, -1)
+    );
+
+    this.upgrades.Quest_credit = new Cost_Multiply_Upgrade(
+      this.mega,
+      new Big_Num(1, 1),
+      new Big_Num(1.5, 0),
+      this.upgrades.Quest_exam,
+      new Big_Num(0.25, -1)
+    );
+
+    this.upgrades.Quest_race = new Cost_Multiply_Upgrade(
+      this.ascension,
+      new Big_Num(1, 1),
+      new Big_Num(1.5, 0),
+      this.upgrades.Quest_credit,
+      new Big_Num(0.25, -1)
+    );
+
+    this.upgrades.Quest_BlindDate = new Cost_Multiply_Upgrade(
+      this.super,
+      new Big_Num(1, 1),
+      new Big_Num(1.5, 0),
+      this.upgrades.Quest_race,
+      new Big_Num(0.25, -1)
+    );
   }
 
   text_UI() {
@@ -915,7 +963,7 @@ const SAVE_KEY = "nameless_prestige_save";
 // 9-1. 저장 데이터 설정
 // ========================================
 
-const SAVE_VERSION = 5;
+const SAVE_VERSION = 6;
 
 const BACKUP_KEY = SAVE_KEY + "_backup";
 
@@ -967,7 +1015,13 @@ function isValidSaveData(data) {
     "ascension",
     "super",
     "Quest_labor_cost",
-    "Quest_speed_cost"
+    "Quest_speed_cost",
+    "Quest_human_cost",
+    "Quest_heavy_cost",
+    "Quest_exam_cost",
+    "Quest_credit_cost",
+    "Quest_race_cost",
+    "Quest_BlindDate_cost",
   ];
 
   for (const key of currencies) {
@@ -1031,6 +1085,37 @@ function createSaveData() {
       mantissa: game.upgrades.Quest_speed.cost.mantissa,
       exponent: game.upgrades.Quest_speed.cost.exponent
     },
+
+    Quest_human_cost: {
+      mantissa: game.upgrades.Quest_human.cost.mantissa,
+      exponent: game.upgrades.Quest_heavy.cost.exponent
+    },
+
+    Quest_heavy_cost: {
+      mantissa: game.upgrades.Quest_heavy.cost.mantissa,
+      exponent: game.upgrades.Quest_heavy.cost.exponent
+    },
+
+    Quest_exam_cost: {
+      mantissa: game.upgrades.Quest_exam.cost.mantissa,
+      exponent: game.upgrades.Quest_exam.cost.exponent
+    },
+
+    Quest_credit_cost: {
+      mantissa: game.upgrades.Quest_credit.cost.mantissa,
+      exponent: game.upgrades.Quest_credit.cost.exponent
+    },
+
+    Quest_race_cost: {
+      mantissa: game.upgrades.Quest_race.cost.mantissa,
+      exponent: game.upgrades.Quest_race.cost.exponent
+    },
+
+    Quest_BlindDate_cost: {
+      mantissa: game.upgrades.Quest_BlindDate.cost.mantissa,
+      exponent: game.upgrades.Quest_BlindDate.cost.exponent
+    },
+    
     language: document.getElementById("language-button").textContent.trim(),
 
     dark_mode: document.getElementById("Dark_Mode_Checkbox").checked,
@@ -1118,6 +1203,40 @@ function migrateSaveData(data) {
     version = 5;
   }
 
+  if (version === 5) {
+    data.Quest_human_cost = {
+      mantissa: 1,
+      exponent: 1
+    };
+    data.Quest_heavy_cost = {
+      mantissa: 1,
+      exponent: 1
+    };
+
+    data.Quest_exam_cost = {
+      mantissa: 1,
+      exponent: 1
+    };
+
+    data.Quest_credit_cost = {
+      mantissa: 1,
+      exponent: 1
+    };
+
+    data.Quest_race_cost = {
+      mantissa: 1,
+      exponent: 1
+    };
+
+    data.Quest_BlindDate_cost = {
+      mantissa: 1,
+      exponent: 1
+    };
+
+    data.version = 6;
+    version = 6;
+  }
+
   return data;
 }
 
@@ -1201,6 +1320,36 @@ function applySaveData(saveData) {
   game.upgrades.Quest_speed.cost = new Big_Num(
     saveData.Quest_speed_cost.mantissa,
     saveData.Quest_speed_cost.exponent
+  );
+
+  game.upgrades.Quest_human.cost = new Big_Num(
+    saveData.Quest_human_cost.mantissa,
+    saveData.Quest_human_cost.exponent
+  );
+
+  game.upgrades.Quest_heavy.cost = new Big_Num(
+    saveData.Quest_heavy_cost.mantissa,
+    saveData.Quest_heavy_cost.exponent
+  );
+
+  game.upgrades.Quest_exam.cost = new Big_Num(
+    saveData.Quest_exam_cost.mantissa,
+    saveData.Quest_exam_cost.exponent
+  );
+
+  game.upgrades.Quest_credit.cost = new Big_Num(
+    saveData.Quest_credit_cost.mantissa,
+    saveData.Quest_credit_cost.exponent
+  );
+
+  game.upgrades.Quest_race.cost = new Big_Num(
+    saveData.Quest_race_cost.mantissa,
+    saveData.Quest_race_cost.exponent
+  );
+
+  game.upgrades.Quest_BlindDate.cost = new Big_Num(
+    saveData.Quest_BlindDate_cost.mantissa,
+    saveData.Quest_BlindDate_cost.exponent
   );
 
   for (const [key, currency] of currencies) {
@@ -1330,10 +1479,19 @@ function loadGame() {
 let isResetting = false;
 
 function resetGame() {
-  const confirmReset = confirm(
-    "all reset?\nall save is lost"
-  );
-
+  const language = document.getElementById("language-button");
+  let confirmReset
+  if (language.textContent.trim() == "한국어") {
+    confirmReset = confirm(
+      "진정한 리셋를 하면 귀하의 데이터가 날아갑니다."
+    );
+  }
+  else {
+    confirmReset = confirm(
+      "Performing a full reset will erase your data."
+    );
+  };
+  
   if (!confirmReset) return;
 
   isResetting = true;
@@ -1441,7 +1599,7 @@ function scroll() {
 
 function dark_mode_ui_update() {
   const checkbox = document.getElementById("Dark_Mode_Checkbox");
-
+    
   if (checkbox.checked) {
     document.querySelectorAll(".common").forEach(sub_text => {
       sub_text.classList.add("Dark-Mode")
@@ -1467,8 +1625,11 @@ function dark_mode_ui_update() {
     document.querySelectorAll(".dropdown").forEach(dropdown => {
       dropdown.classList.add("Dark-Mode")
     })
-    document.querySelectorAll(".upgrade_container").forEach(upgrade => {
-      upgrade.classList.add("Dark-Mode")
+    document.querySelectorAll(".upgrade_container").forEach(upgrade_container => {
+      upgrade_container.classList.add("Dark-Mode")
+    })
+    document.querySelectorAll(".upgrade_btn").forEach(upgrade_btn => {
+      upgrade_btn.classList.add("Dark-Mode")
     })
   }
   else {
@@ -1520,9 +1681,9 @@ function dropdown_btn_ui(btn_id, dropdown_id) {
   });
 }
 
-
 function get_language() {
   const language = document.getElementById("language-button");
+  
   document.querySelectorAll(".language.english").forEach(english => {
     english.classList.add("hidden")
   });
@@ -1541,10 +1702,180 @@ function get_language() {
   }
 }
 
+// ========================================
+// Hanoi Tower
+// ========================================
+
+class Hanoi_Game {
+	constructor() {
+		this.disk_count = 5;
+		this.rods = [[], [], []];
+		this.moves = 0;
+		this.selected_rod = null;
+		this.completed = false;
+
+		this.colors = [
+			"#E74C3C",
+			"#E67E22",
+			"#F1C40F",
+			"#2ECC71",
+			"#1ABC9C",
+			"#3498DB",
+			"#9B59B6",
+			"#E84393",
+			"#A0A0A0",
+			"#FFFFFF"
+		];
+	}
+
+	start() {
+		this.disk_count = Number(
+			document.getElementById("hanoi-disk-count").value
+		);
+
+		this.rods = [
+			Array.from(
+				{ length: this.disk_count },
+				(_, i) => this.disk_count - i
+			),
+			[],
+			[]
+		];
+
+		this.moves = 0;
+		this.selected_rod = null;
+		this.completed = false;
+
+		this.message("시작할 기둥을 선택하세요.", "Please select the pillar to start with.");
+		this.render();
+	}
+
+	get_min_moves() {
+		return Math.pow(2, this.disk_count) - 1;
+	}
+
+	click_rod(index) {
+		if (this.completed) return;
+
+		if (this.selected_rod === null) {
+			if (this.rods[index].length === 0) {
+				this.message("원판이 없는 기둥입니다.", "It is a pillar without a base plate.");
+				return;
+			}
+
+			this.selected_rod = index;
+			this.message("이동할 목적지 기둥을 선택하세요.", "Select the destination pillar to move to.");
+			this.render();
+			return;
+		}
+
+		if (this.selected_rod === index) {
+			this.selected_rod = null;
+			this.message("선택이 취소되었습니다.", "The selection has been canceled.");
+			this.render();
+			return;
+		}
+
+		const source = this.rods[this.selected_rod];
+		const destination = this.rods[index];
+
+		const disk = source[source.length - 1];
+		const target = destination[destination.length - 1];
+
+		if (target !== undefined && disk > target) {
+			this.message("큰 원판 위에 작은 원판을 올릴 수 없습니다.", "You cannot place a smaller disk on top of a larger disk.");
+			return;
+		}
+
+		source.pop();
+		destination.push(disk);
+
+		this.moves++;
+		this.selected_rod = null;
+
+		this.check_complete();
+		this.render();
+	}
+
+	check_complete() {
+		if (this.rods[2].length !== this.disk_count) return;
+
+		this.completed = true;
+
+		this.give_reward();
+		this.message("퍼즐 완성! 이동 횟수: " + this.moves, "Puzzle complete! Moves : " + this.moves);
+	}
+
+	get_reward_amount() {
+		return Math.floor((this.disk_count - 3) ** (1 + (this.disk_count - 2) / 2) + 1);
+	}
+
+	give_reward() {
+		const reward = this.get_reward_amount();
+
+		game.score.count = game.score.count.add(
+			new Big_Num(reward, 0)
+		);
+
+		game.text_UI();
+
+		if (typeof saveGame === "function") {
+			saveGame();
+		}
+	}
+
+	message(ko_text, en_text) {
+		document.getElementById("hanoi-message").innerHTML = `
+      <span class="language korean">${ko_text}</span>
+      <span class="language english">${en_text}</span>
+    `;
+	}
+
+	render() {
+		document.getElementById("hanoi-moves").textContent = this.moves;
+		document.getElementById("hanoi-min-moves").textContent =
+			this.get_min_moves();
+
+		for (let i = 0; i < 3; i++) {
+			const rod = document.getElementById("hanoi-rod-" + i);
+			const stack = rod.querySelector(".hanoi-stack");
+
+			stack.innerHTML = "";
+
+			rod.classList.toggle(
+				"selected",
+				this.selected_rod === i
+			);
+
+			for (const disk of this.rods[i]) {
+				const element = document.createElement("div");
+
+				element.className = "hanoi-disk";
+				element.style.width = (30 + disk * 6) + "%";
+				element.style.background =
+					this.colors[(disk - 1) % this.colors.length];
+
+				stack.appendChild(element);
+			}
+		}
+	}
+}
+
+// ========================================
+// Initialize
+// ========================================
+
+const hanoi_game = new Hanoi_Game();
+hanoi_game.start();
+
+function language_update() {
+  get_language();
+}
+
 function ui_update() {
   game.text_UI();
   dark_mode_ui_update();
-  get_language();
+  language_update();
 }
 
 function update(delta) {
@@ -1584,6 +1915,12 @@ dropdown_btn_ui("language-button", "language-dropdown");
 
 createUpgradeButton(game.upgrades.Quest_labor, "퀘스트-1: 막노동", "Quest-1: labor", "quest_container");
 createUpgradeButton(game.upgrades.Quest_speed, "퀘스트-2: 더 빠르게", "Quest-2: speedy", "quest_container");
+createUpgradeButton(game.upgrades.Quest_human, "퀘스트-3: 직원 고용", "Quest-3: employ", "quest_container");
+createUpgradeButton(game.upgrades.Quest_heavy, "퀘스트-4: 중장비 사용", "Quest-4: heavy tool", "quest_container");
+createUpgradeButton(game.upgrades.Quest_exam, "퀘스트-5: 성적표 변환", "Quest-5: Transcript Conversion", "quest_container");
+createUpgradeButton(game.upgrades.Quest_credit, "퀘스트-6: 신용거래", "Quest-6: credit", "quest_container");
+createUpgradeButton(game.upgrades.Quest_race, "퀘스트-7: 경마 참여", "Quest-7: horse racing event", "quest_container");
+createUpgradeButton(game.upgrades.Quest_BlindDate, "퀘스트-8: 소개팅 받기", "Quest-8: Get a blind date", "quest_container");
 
 let lastTime = performance.now();
 

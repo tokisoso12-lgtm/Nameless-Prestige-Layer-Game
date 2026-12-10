@@ -30,14 +30,19 @@
       <span class="language english">Upgrade</span>
     </button>
     <button class="tab-btn"
-      onclick="openTab(event, 'option-tab')">
-      <span class="language korean">설정</span>
-      <span class="language english">Option</span>
+      onclick="openTab(event, 'hanoi-tab')">
+      <span class="language korean">하노이의 탑</span>
+      <span class="language english">Hanoi</span>
     </button>
     <button class="tab-btn"
       onclick="openTab(event, 'help-tab')">
       <span class="language korean">도움말</span>
       <span class="language english">Help</span>
+    </button>
+    <button class="tab-btn"
+      onclick="openTab(event, 'option-tab')">
+      <span class="language korean">설정</span>
+      <span class="language english">Option</span>
     </button>
   </div>
 
@@ -204,7 +209,7 @@
       >
     </label>
     <span id="sound-value">0</span>
-    <button class="reset_btn" id="reset-button">all reset</button>
+    <button class="reset_btn" id="reset-button"><span class="language korean">진정한 리셋</span><span class="language english">True Reset</span></button>
   </div>
 
   <div id="help-tab" class="tab-content">
@@ -276,6 +281,81 @@
         Since the scores earned from quests may be related to other content, it is recommended to do a lot of quests.
       </span>
     </p>
+  </div>
+  <div id="hanoi-tab" class="tab-content">
+
+    <h2>
+      <span class="language korean">하노이의 탑</span>
+      <span class="language english">Tower of Hanoi</span>
+    </h2>
+
+    <div class="hanoi-settings">
+      <label for="hanoi-disk-count">
+        <span class="language korean">원판 갯수 : </span>
+        <span class="language english">number of disks : </span>
+      </label>
+
+      <select id="hanoi-disk-count">
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5" selected>5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+      </select>
+
+      <button onclick="hanoi_game.start()">
+        <span class="language korean">시작 / 재시작</span>
+        <span class="language english">Start / Restart</span>
+      </button>
+    </div>
+
+    <div class="hanoi-info">
+      <p>
+        <span class="language korean">이동 횟수 :</span>
+        <span class="language english">Number of moves : </span>
+        <span id="hanoi-moves">0</span>
+      </p>
+
+      <p>
+        <span class="language korean">최소 이동 횟수 : </span>
+        <span class="language english">Min Number of moves : </span>
+        <span id="hanoi-min-moves">31</span>
+      </p>
+
+      <p id="hanoi-message"></p>
+    </div>
+
+    <div id="hanoi-board" class="hanoi-board">
+
+      <div class="hanoi-rod" id="hanoi-rod-0"
+        onclick="hanoi_game.click_rod(0)">
+        <div class="hanoi-stack"></div>
+        <div class="hanoi-post"></div>
+        <div class="hanoi-base"></div>
+        <span>A</span>
+      </div>
+
+      <div class="hanoi-rod" id="hanoi-rod-1"
+        onclick="hanoi_game.click_rod(1)">
+        <div class="hanoi-stack"></div>
+        <div class="hanoi-post"></div>
+        <div class="hanoi-base"></div>
+        <span>B</span>
+      </div>
+
+      <div class="hanoi-rod" id="hanoi-rod-2"
+        onclick="hanoi_game.click_rod(2)">
+        <div class="hanoi-stack"></div>
+        <div class="hanoi-post"></div>
+        <div class="hanoi-base"></div>
+        <span>C</span>
+      </div>
+
+    </div>
+
   </div>
 </body>
 </html>
