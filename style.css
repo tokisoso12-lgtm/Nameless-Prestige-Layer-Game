@@ -181,6 +181,10 @@ body.Dark-Mode {
   gap: 20px;
 }
 
+.box.Dark-Mode {
+  border-color: #ffffff
+}
+
 .normal_btn {
   background-color: #e8e8e8;
   border: 2px solid #000000;
