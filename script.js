@@ -679,7 +679,6 @@ class Game {
     );
 
     this.score = new Base_Currency(new Big_Num(0, 0));
-
     
     this.upgrades = {};
 
@@ -1468,6 +1467,9 @@ function dark_mode_ui_update() {
     document.querySelectorAll(".dropdown").forEach(dropdown => {
       dropdown.classList.add("Dark-Mode")
     })
+    document.querySelectorAll(".upgrade_container").forEach(upgrade => {
+      upgrade.classList.add("Dark-Mode")
+    })
   }
   else {
     document.querySelectorAll(".Dark-Mode").forEach(obj => {
@@ -1499,13 +1501,13 @@ function dropdown_btn_ui(btn_id, dropdown_id) {
   const dropdown = document.getElementById(dropdown_id);
       
   to_button.addEventListener("click", () => {
-    dropdown.classList.toggle("locked");
+    dropdown.classList.toggle("hidden");
   });
       
   // 메뉴 바깥을 누르면 닫기
   document.addEventListener("click", (event) => {
     if (!event.target.closest(".dropdown-container")) {
-      dropdown.classList.add("locked");
+      dropdown.classList.add("hidden");
     }
   });
       
@@ -1513,7 +1515,7 @@ function dropdown_btn_ui(btn_id, dropdown_id) {
   dropdown.querySelectorAll("button").forEach((button) => {
     button.addEventListener("click", () => {
       to_button.textContent = button.textContent;
-      dropdown.classList.add("locked");
+      dropdown.classList.add("hidden");
     });
   });
 }
@@ -1522,19 +1524,19 @@ function dropdown_btn_ui(btn_id, dropdown_id) {
 function get_language() {
   const language = document.getElementById("language-button");
   document.querySelectorAll(".language.english").forEach(english => {
-    english.classList.add("locked")
+    english.classList.add("hidden")
   });
   document.querySelectorAll(".language.korean").forEach(korean => {
-    korean.classList.add("locked")
+    korean.classList.add("hidden")
   });
   if (language.textContent.trim() == "한국어") {
     document.querySelectorAll(".language.korean").forEach(korean => {
-      korean.classList.remove("locked")
+      korean.classList.remove("hidden")
     });
   }
   else {
     document.querySelectorAll(".language.english").forEach(english => {
-      english.classList.remove("locked")
+      english.classList.remove("hidden")
     });
   }
 }

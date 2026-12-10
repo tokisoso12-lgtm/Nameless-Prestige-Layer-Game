@@ -171,7 +171,7 @@ body.Dark-Mode {
   border: 3px solid #000000;
 }
 
-.box {
+.upgrade_container {
   display: flex;
   overflow-x: auto;
   max-width: 400px;
@@ -181,8 +181,8 @@ body.Dark-Mode {
   gap: 20px;
 }
 
-.box.Dark-Mode {
-  border-color: #ffffff
+.upgrade_container.Dark-Mode {
+  border-color: #ffffff;
 }
 
 .normal_btn {
@@ -268,7 +268,7 @@ body.Dark-Mode {
   align-items: center;
 }
 
-.locked {
+.hidden {
   display: none;
 }
 
