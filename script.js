@@ -703,7 +703,7 @@ class Game {
       new Big_Num(1, 1),
       new Big_Num(1.5, 0),
       this.upgrades.Quest_speed,
-      new Big_Num(0.25, -1)
+      new Big_Num(0.75, -1)
     );
 
     this.upgrades.Quest_heavy = new Cost_Multiply_Upgrade(
@@ -711,7 +711,7 @@ class Game {
       new Big_Num(1, 1),
       new Big_Num(1.5, 0),
       this.upgrades.Quest_human,
-      new Big_Num(0.25, -1)
+      new Big_Num(0.75, -1)
     );
 
     this.upgrades.Quest_exam = new Cost_Multiply_Upgrade(
@@ -719,7 +719,7 @@ class Game {
       new Big_Num(1, 1),
       new Big_Num(1.5, 0),
       this.upgrades.Quest_heavy,
-      new Big_Num(0.25, -1)
+      new Big_Num(0.75, -1)
     );
 
     this.upgrades.Quest_credit = new Cost_Multiply_Upgrade(
@@ -727,7 +727,7 @@ class Game {
       new Big_Num(1, 1),
       new Big_Num(1.5, 0),
       this.upgrades.Quest_exam,
-      new Big_Num(0.25, -1)
+      new Big_Num(0.75, -1)
     );
 
     this.upgrades.Quest_race = new Cost_Multiply_Upgrade(
@@ -735,7 +735,7 @@ class Game {
       new Big_Num(1, 1),
       new Big_Num(1.5, 0),
       this.upgrades.Quest_credit,
-      new Big_Num(0.25, -1)
+      new Big_Num(0.75, -1)
     );
 
     this.upgrades.Quest_BlindDate = new Cost_Multiply_Upgrade(
@@ -743,7 +743,7 @@ class Game {
       new Big_Num(1, 1),
       new Big_Num(1.5, 0),
       this.upgrades.Quest_race,
-      new Big_Num(0.25, -1)
+      new Big_Num(0.75, -1)
     );
   }
 
