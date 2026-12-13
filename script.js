@@ -856,7 +856,7 @@ function setupHoldButton(button, upgrade) {
 
       game.text_UI();
 
-    }, 1);
+    }, 150);
   }
 
   function stopUpgrade() {
