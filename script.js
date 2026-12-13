@@ -415,7 +415,7 @@ class Prestige_Formula_Currency extends Prestige_Return_Currency {
           .div(this.gain_divisor.copy())
           .sub(this.gain_offset.copy())
       )
-      .mul(this.multi.count.copy().add(1));
+      .mul(this.multi.count.copy().add(new Big_Num(1, 0)));
   }
 
   Earn_display() {
